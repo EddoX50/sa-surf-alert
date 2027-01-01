@@ -1,0 +1,35 @@
+name: Adelaide Boating Alert
+
+on:
+  schedule:
+    - cron: '37 21 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  forecast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Evaluate boating forecast
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python boating_alert.py
+
+      - name: Test Android delivery on manual runs only
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          test -n "$NTFY_TOPIC"
+          curl --fail --show-error --silent \
+            -H 'Title: Adelaide Boating Alert TEST' \
+            --data 'GitHub boating workflow reached your Android ntfy topic. This is a connection test, not a boating forecast.' \
+            "https://ntfy.sh/$NTFY_TOPIC"
