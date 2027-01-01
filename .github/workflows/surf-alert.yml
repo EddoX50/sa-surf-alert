@@ -20,3 +20,12 @@ jobs:
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python surf_alert.py --notify
+      - name: Test Android notification
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          curl --fail --show-error \
+            -H "Title: Surf Alert Test" \
+            -d "Success! GitHub can send surf alerts to your Android phone." \
+            "https://ntfy.sh/$NTFY_TOPIC"
