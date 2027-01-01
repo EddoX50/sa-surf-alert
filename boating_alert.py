@@ -19,9 +19,9 @@ SITES = [
     ('Wirrina Cove', -35.50015, 138.24335),
 ]
 # Conservative COMFORT SCREEN only. No automated marine warnings, tide or ramp check.
-MAX_WIND_KN = 9.0
-MAX_GUST_KN = 13.0
-MAX_WAVE_M = 0.5
+MAX_WIND_KN = 12.0
+MAX_GUST_KN = 15.0
+MAX_WAVE_M = 0.9
 MAX_RAIN_MM_H = 0.1
 MIN_HOURS = 4
 START_HOUR = 6
